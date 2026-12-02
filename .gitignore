@@ -32,6 +32,14 @@ video-studio/.env
 video-studio/out/
 video-studio/covers/
 video-studio/node_modules/
+node_modules/
+
+# Original-Inseratsfotos fremder Gastgeber — Urheberrecht liegt beim Host.
+# GitHub Pages liefert das ganze Repo öffentlich aus; diese Fotos dürfen dort
+# nicht liegen. Lokal bleiben sie für Remotion-Renders erhalten (oder werden per
+# lead-automation/airbnb-media.mjs neu geladen). Öffentlich ist nur der fertige
+# Film unter probefilm/<slug>/ (noindex, Löschung auf Zuruf).
+video-studio/public/probefilm/
 
 # Separates Produkt-Projekt — gehört NICHT ins öffentliche BWE-Website-Repo
 autonomous-recruiter/
