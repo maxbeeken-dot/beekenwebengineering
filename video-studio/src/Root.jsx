@@ -1,4 +1,6 @@
 import {Composition} from 'remotion';
+import {Probefilm} from './comps/Probefilm.jsx';
+import {ProbefilmAI} from './comps/ProbefilmAI.jsx';
 import {Cover916, Cover169} from './comps/Cover.jsx';
 import {FloskelDecoder} from './comps/FloskelDecoder.jsx';
 import {VierzehnSekunden} from './comps/VierzehnSekunden.jsx';
@@ -18,6 +20,12 @@ import {DasPreisschild} from './comps/DasPreisschild.jsx';
 import {DieRangliste} from './comps/DieRangliste.jsx';
 import {DieAnfrage} from './comps/DieAnfrage.jsx';
 import {DasZeitfenster} from './comps/DasZeitfenster.jsx';
+import {DieFrist} from './comps/DieFrist.jsx';
+import {DerProbetag} from './comps/DerProbetag.jsx';
+import {DieUnsichtbareZeile} from './comps/DieUnsichtbareZeile.jsx';
+import {DieErstenHundertTage} from './comps/DieErstenHundertTage.jsx';
+import {DieFalscheFrist} from './comps/DieFalscheFrist.jsx';
+import {DerSteckbrief} from './comps/DerSteckbrief.jsx';
 import {HundertDreiUndSiebzig} from './comps/HundertDreiUndSiebzig.jsx';
 import {StilleLeitung} from './comps/StilleLeitung.jsx';
 import {AntwortRennen} from './comps/AntwortRennen.jsx';
@@ -100,6 +108,10 @@ import {Sanduhr} from './comps/Sanduhr.jsx';
 export const RemotionRoot = () => {
   return (
     <>
+      <Composition id="Probefilm" component={Probefilm} durationInFrames={700} fps={30}
+        width={1080} height={1920} defaultProps={{slug:'',name:'',location:'',photos:[]}} />
+      <Composition id="ProbefilmAI" component={ProbefilmAI} durationInFrames={740} fps={30}
+        width={1080} height={1920} defaultProps={{slug:'',name:'',location:'',clips:[]}} />
       <Composition
         id="WebsiteGlowUp"
         component={WebsiteGlowUp}
@@ -637,6 +649,12 @@ export const RemotionRoot = () => {
       <Composition id="DieRangliste" component={DieRangliste} durationInFrames={650} fps={30} width={1080} height={1920} />
       <Composition id="DieAnfrage" component={DieAnfrage} durationInFrames={685} fps={30} width={1080} height={1920} />
       <Composition id="DasZeitfenster" component={DasZeitfenster} durationInFrames={640} fps={30} width={1080} height={1920} />
+      <Composition id="DieFrist" component={DieFrist} durationInFrames={690} fps={30} width={1080} height={1920} />
+      <Composition id="DerProbetag" component={DerProbetag} durationInFrames={685} fps={30} width={1080} height={1920} />
+      <Composition id="DieUnsichtbareZeile" component={DieUnsichtbareZeile} durationInFrames={700} fps={30} width={1080} height={1920} />
+      <Composition id="DieErstenHundertTage" component={DieErstenHundertTage} durationInFrames={670} fps={30} width={1080} height={1920} />
+      <Composition id="DieFalscheFrist" component={DieFalscheFrist} durationInFrames={690} fps={30} width={1080} height={1920} />
+      <Composition id="DerSteckbrief" component={DerSteckbrief} durationInFrames={700} fps={30} width={1080} height={1920} />
       <Composition id="Cover916" component={Cover916} durationInFrames={1} fps={30} width={1080} height={1920}
         defaultProps={{headline:"Headline", kicker:"", accent:"violet", badge:""}} />
       <Composition id="Cover169" component={Cover169} durationInFrames={1} fps={30} width={1280} height={720}
