@@ -93,10 +93,12 @@ execFileSync(FF, ['-y', '-loglevel', 'error', '-i', mp4,""",
 if (mp4 !== '-') {
 execFileSync(FF, ['-y', '-loglevel', 'error', '-i', mp4,""",
 )
-g = g.replace(
-    "  '-ss', '1.6', '-frames:v', '1', '-q:v', '4', path.join(dir, 'poster.jpg')]);",
-    "  '-ss', '1.6', '-frames:v', '1', '-q:v', '4', path.join(dir, 'poster.jpg')]);\n}",
-)
+# Schließt den `if (mp4 !== '-') {`-Block. Nur EINMAL anfügen: Die Poster-Zeile bleibt
+# nach dem Ersetzen erhalten, ein bedingungsloses replace() hängte bei jedem Lauf ein
+# weiteres `}` an (2026-12-03: sechs Läufe → sechs Klammern → SyntaxError im Generator).
+POSTER = "  '-ss', '1.6', '-frames:v', '1', '-q:v', '4', path.join(dir, 'poster.jpg')]);"
+if "if (mp4 !== '-') {" in g and POSTER + "\n}" not in g:
+    g = g.replace(POSTER, POSTER + "\n}")
 
 g = g.replace(
     """  .price{display:flex;align-items:baseline;gap:.6rem;margin:1.5rem 0 .35rem;
