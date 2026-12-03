@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io; object-src 'none'; base-uri 'self'; form-action https://formspree.io">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>AutoDeal Pro – Margenrechner mit § 25a für Gebrauchtwagenhändler</title>
   <meta name="description" content="Echter Nettogewinn beim Autoankauf in Sekunden – inkl. Differenzbesteuerung nach § 25a UStG, Aufbereitung und Standzeit. Mit Ampel, Ankaufslimit und Steuervergleich. Kostenlos rechnen.">
@@ -20,6 +20,102 @@
   <link rel="preload" href="fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "AutoDeal Pro",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://beekenwebengineering.com/autodeal/",
+      "image": "https://beekenwebengineering.com/autodeal/og.png",
+      "inLanguage": "de-DE",
+      "description": "Margenrechner für Gebrauchtwagenhändler: echter Nettogewinn beim Ankauf inklusive Differenzbesteuerung nach § 25a UStG, Ampel-Urteil, Ankaufslimit und KI-Inserate für mobile.de, AutoScout24 und Kleinanzeigen.",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "Lifetime (Early-Bird)",
+          "price": "49.00",
+          "priceCurrency": "EUR",
+          "url": "https://beekenwebengineering.com/autodeal/#bestellen"
+        },
+        {
+          "@type": "Offer",
+          "name": "Starter",
+          "price": "19.00",
+          "priceCurrency": "EUR",
+          "url": "https://beekenwebengineering.com/autodeal/#bestellen",
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "price": "19.00",
+            "priceCurrency": "EUR",
+            "unitCode": "MON"
+          }
+        }
+      ],
+      "provider": {
+        "@type": "Organization",
+        "name": "Beeken Web Engineering",
+        "url": "https://beekenwebengineering.com/",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Alte Mauergasse 5",
+          "postalCode": "61348",
+          "addressLocality": "Bad Homburg v. d. Höhe",
+          "addressCountry": "DE"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Ist das eine Steuerberatung?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nein. AutoDeal Pro ist eine Kalkulationshilfe, die die gängigen Regeln der Differenz- und Regelbesteuerung abbildet. Für Buchhaltung und Grenzfälle bleibt Ihr Steuerberater zuständig."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wann darf ich die Differenzbesteuerung nach § 25a anwenden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wenn Sie als Wiederverkäufer ein Fahrzeug ohne ausgewiesene Umsatzsteuer erworben haben – typischerweise von Privat oder von einem Händler, der selbst nach § 25a abgerechnet hat. Bei Ankauf mit ausgewiesener USt sperrt der Rechner § 25a automatisch."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Warum mindern Reparaturen die § 25a-Marge nicht?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bemessungsgrundlage ist nach § 25a Abs. 3 UStG die Differenz zwischen Verkaufs- und Einkaufspreis. Nachträgliche Kosten gehören nicht dazu – ihre Vorsteuer ziehen Sie aber regulär ab. Genau so rechnet AutoDeal Pro."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Werden meine Eingaben gespeichert?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Im Rechner auf dieser Seite nicht – alles läuft in Ihrem Browser. In der Vollversion speichern wir Ihre Kalkulationen in einer EU-Datenbank; nur Sie haben Zugriff."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wie läuft der Kauf ab?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sie senden das Bestellformular ab – ohne Zahlungsdaten. Wir melden uns spätestens am nächsten Werktag persönlich mit Zugang und Rechnung, gezahlt wird per Überweisung. Das Starter-Abo ist monatlich kündbar."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <a class="skip" href="#inhalt">Zum Inhalt springen</a>
@@ -36,7 +132,7 @@
         <a href="#preise">Preise</a>
         <a href="#faq">FAQ</a>
       </nav>
-      <a class="btn btn-primary btn-sm" href="#preise">Early-Bird sichern</a>
+      <a class="btn btn-primary btn-sm" href="#bestellen">Early-Bird sichern</a>
     </div>
   </header>
 
@@ -206,7 +302,7 @@
     <section class="section paper-deep" id="preise" aria-labelledby="price-title">
       <div class="wrap">
         <p class="kicker-plain">Preise</p>
-        <h2 id="price-title">Fair. Kündbar. Ohne Kleingedrucktes.</h2>
+        <h2 id="price-title">Fair. Kündbar. Ohne Klein&shy;gedrucktes.</h2>
         <p class="section-intro">Die ersten Händler bekommen den Early-Bird-Preis und eine persönliche Einrichtung: Wir rechnen Ihre nächsten drei Ankäufe gemeinsam durch.</p>
         <div class="price-grid">
           <article class="plan">
@@ -220,7 +316,7 @@
               <li>PDF-Export</li>
               <li>Monatlich kündbar</li>
             </ul>
-            <a class="btn btn-secondary btn-lg full" data-order="Starter (19 € pro Monat)" href="#preise">Starter anfragen</a>
+            <a class="btn btn-secondary btn-lg full" data-plan="starter" href="#bestellen">Starter anfragen</a>
           </article>
           <article class="plan plan-featured">
             <span class="plan-badge">Early-Bird · nur die ersten 100</span>
@@ -233,23 +329,81 @@
               <li>Alle künftigen Rechner-Updates</li>
               <li>Persönliche Einrichtung inklusive</li>
             </ul>
-            <a class="btn btn-signal btn-lg full" data-order="Early-Bird Lifetime (49 € einmalig)" href="#preise">Lifetime sichern</a>
+            <a class="btn btn-signal btn-lg full" data-plan="lifetime" href="#bestellen">Lifetime sichern</a>
           </article>
         </div>
-        <p class="fine">Kauf auf Rechnung für Gewerbetreibende – ein Klick öffnet eine vorausgefüllte E-Mail, Sie erhalten Zugang und Rechnung persönlich per E-Mail. Endpreise, keine Umsatzsteuer gemäß § 19 UStG (Kleinunternehmer).</p>
+        <p class="fine">Kauf auf Rechnung für Gewerbetreibende – Zugang und Rechnung kommen persönlich per E-Mail. Endpreise, keine Umsatzsteuer gemäß § 19 UStG (Kleinunternehmer).</p>
+      </div>
+    </section>
+
+
+    <section class="section" id="bestellen" aria-labelledby="order-title">
+      <div class="wrap order-grid">
+        <div>
+          <p class="kicker-plain">Bestellen · auf Rechnung</p>
+          <h2 id="order-title">In zwei Minuten startklar.</h2>
+          <p class="section-intro">Anfrage senden – wir melden uns spätestens am nächsten Werktag mit Zugang und Rechnung. Lieber erst reden? Wählen Sie „Rückruf“, dann rufen wir Sie an.</p>
+          <ol class="steps">
+            <li><strong>Anfrage senden</strong><span>Dauert keine Minute, keine Zahlungsdaten.</span></li>
+            <li><strong>Bestätigung per E-Mail</strong><span>Mit Zugang und Rechnung – gezahlt wird per Überweisung.</span></li>
+            <li><strong>Persönliche Einrichtung</strong><span>Wir rechnen Ihre nächsten drei Ankäufe gemeinsam durch.</span></li>
+          </ol>
+          <p class="order-alt">Lieber direkt? <a href="mailto:maxbeeken@beekenwebengineering.com?subject=AutoDeal%20Pro">maxbeeken@beekenwebengineering.com</a> · <a href="tel:+491637025361">0163 7025361</a></p>
+        </div>
+
+        <div class="sheet order">
+          <form id="order-form" action="https://formspree.io/f/xaqzwzja" method="POST">
+            <fieldset>
+              <legend><span>01</span> Was darf es sein?</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="paket" value="Lifetime – 49 € einmalig (Early-Bird)" data-plan="lifetime" checked><span><strong>Lifetime</strong><em>49 € einmalig</em></span></label>
+                <label class="choice"><input type="radio" name="paket" value="Starter – 19 € pro Monat" data-plan="starter"><span><strong>Starter</strong><em>19 € / Monat</em></span></label>
+                <label class="choice"><input type="radio" name="paket" value="Erst Fragen klären – Rückruf" data-plan="rueckruf"><span><strong>Rückruf</strong><em>erst Fragen klären</em></span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend><span>02</span> Ihre Angaben</legend>
+              <div class="fields two">
+                <label class="field"><span class="label">Name</span><input type="text" name="name" autocomplete="name" required></label>
+                <label class="field"><span class="label">Firma / Autohaus</span><input type="text" name="firma" autocomplete="organization" required></label>
+                <label class="field"><span class="label">E-Mail</span><input type="email" name="email" autocomplete="email" required><small>Hierhin kommen Zugang und Rechnung.</small></label>
+                <label class="field"><span class="label">Telefon <span id="tel-flag">(optional)</span></span><input type="tel" name="telefon" id="order-tel" autocomplete="tel"></label>
+              </div>
+              <label class="field order-msg"><span class="label">Nachricht (optional)</span><textarea name="nachricht" rows="3" placeholder="z. B. Rechnungsadresse, beste Uhrzeit für einen Rückruf …"></textarea></label>
+              <input type="hidden" name="_subject" value="AutoDeal Pro – Bestellanfrage">
+              <input type="hidden" name="quelle" value="beekenwebengineering.com/autodeal">
+              <label class="hp" aria-hidden="true">Nicht ausfüllen <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+            </fieldset>
+            <button class="btn btn-signal btn-lg full" type="submit" id="order-submit">Bestellung anfragen</button>
+            <p class="note">Unverbindliche Anfrage: Der Vertrag kommt erst mit unserer Bestätigung per E-Mail zustande. Ihre Angaben nutzen wir nur zur Bearbeitung (<a href="/legal#datenschutz">Datenschutz</a>).</p>
+            <p class="form-error" id="order-error" role="alert" hidden>Das hat leider nicht geklappt. Bitte schreiben Sie uns direkt an <a href="mailto:maxbeeken@beekenwebengineering.com?subject=AutoDeal%20Pro%20Bestellung">maxbeeken@beekenwebengineering.com</a> oder rufen Sie an: <a href="tel:+491637025361">0163 7025361</a>.</p>
+          </form>
+          <div class="order-success" id="order-success" tabindex="-1" hidden>
+            <span class="light light-sm" data-verdict="go" aria-hidden="true"><i></i><i></i><i></i></span>
+            <h3>Danke – Ihre Anfrage ist da.</h3>
+            <p id="order-success-text">Wir melden uns spätestens am nächsten Werktag per E-Mail.</p>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section" id="faq" aria-labelledby="faq-title">
       <div class="wrap faq-grid">
-        <div><p class="kicker-plain">FAQ</p><h2 id="faq-title">Fragen aus dem Händleralltag</h2></div>
+        <div><p class="kicker-plain">FAQ</p><h2 id="faq-title">Fragen aus dem Händler&shy;alltag</h2></div>
         <div class="faq">
           <details><summary>Ist das eine Steuerberatung?</summary><p>Nein. AutoDeal Pro ist eine Kalkulationshilfe, die die gängigen Regeln der Differenz- und Regelbesteuerung abbildet. Für Buchhaltung und Grenzfälle bleibt Ihr Steuerberater zuständig.</p></details>
           <details><summary>Wann darf ich die Differenzbesteuerung nach § 25a anwenden?</summary><p>Wenn Sie als Wiederverkäufer ein Fahrzeug ohne ausgewiesene Umsatzsteuer erworben haben – typischerweise von Privat oder von einem Händler, der selbst nach § 25a abgerechnet hat. Bei Ankauf mit ausgewiesener USt sperrt der Rechner § 25a automatisch.</p></details>
           <details><summary>Warum mindern Reparaturen die § 25a-Marge nicht?</summary><p>Bemessungsgrundlage ist nach § 25a Abs. 3 UStG die Differenz zwischen Verkaufs- und Einkaufspreis. Nachträgliche Kosten gehören nicht dazu – ihre Vorsteuer ziehen Sie aber regulär ab. Genau so rechnet AutoDeal Pro.</p></details>
           <details><summary>Werden meine Eingaben gespeichert?</summary><p>Im Rechner auf dieser Seite nicht – alles läuft in Ihrem Browser. In der Vollversion speichern wir Ihre Kalkulationen in einer EU-Datenbank; nur Sie haben Zugriff.</p></details>
-          <details><summary>Wie läuft der Kauf ab?</summary><p>Sie klicken auf „anfragen“ bzw. „sichern“, es öffnet sich eine vorausgefüllte E-Mail. Wir melden uns persönlich mit Zugang und Rechnung. Das Starter-Abo ist monatlich kündbar.</p></details>
+          <details><summary>Wie läuft der Kauf ab?</summary><p>Sie senden das Bestellformular ab – ohne Zahlungsdaten. Wir melden uns spätestens am nächsten Werktag persönlich mit Zugang und Rechnung, gezahlt wird per Überweisung. Das Starter-Abo ist monatlich kündbar.</p></details>
         </div>
+      </div>
+      <div class="wrap guides">
+        <p class="kicker-plain">Ratgeber</p>
+        <ul class="guide-links">
+          <li><a href="differenzbesteuerung-berechnen/"><strong>Differenzbesteuerung berechnen</strong><span>Formel, Beispiel und die zwei Fehler, die Händler Geld kosten</span></a></li>
+          <li><a href="ankaufspreis-berechnen/"><strong>Ankaufspreis berechnen</strong><span>Wie viel Sie für ein Auto höchstens zahlen dürfen</span></a></li>
+        </ul>
       </div>
     </section>
   </main>

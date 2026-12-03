@@ -1,7 +1,6 @@
 // AutoDeal Pro – Live-Rechner (Verkaufsseite). Rechenlogik: calc.js (identisch zur App, getestet).
 import { calculateDeal, compareTaxModes, formatEur, formatPct } from "./calc.js";
 
-const ORDER_EMAIL = "maxbeeken@beekenwebengineering.com";
 const form = document.getElementById("calc-form");
 const $ = (id) => document.getElementById(id);
 
@@ -136,28 +135,75 @@ function render() {
   );
 }
 
-function wireOrderLinks() {
-  for (const link of document.querySelectorAll("[data-order]")) {
-    const plan = link.dataset.order;
-    const body = [
-      "Guten Tag Herr Beeken,",
-      "",
-      `ich möchte AutoDeal Pro ${plan} bestellen (Kauf auf Rechnung).`,
-      "",
-      "Firma:",
-      "Ansprechpartner:",
-      "Rechnungsadresse:",
-      "E-Mail für den Zugang:",
-      "",
-      "Viele Grüße",
-    ].join("\n");
-    const params = new URLSearchParams({ subject: `Bestellung AutoDeal Pro ${plan}`, body });
-    link.href = `mailto:${ORDER_EMAIL}?${params.toString().replace(/\+/g, "%20")}`;
+const ORDER_ENDPOINT = "https://formspree.io/f/xaqzwzja";
+
+/** Bestellformular: Paket-Vorauswahl über die Preis-Buttons, Rückruf braucht Telefon, Versand per Formspree. */
+function wireOrderForm() {
+  const orderForm = $("order-form");
+  if (!orderForm) return;
+  const submit = $("order-submit");
+  const tel = $("order-tel");
+  const telFlag = $("tel-flag");
+  const errorBox = $("order-error");
+  const success = $("order-success");
+  const selected = () => orderForm.querySelector('input[name="paket"]:checked');
+
+  const sync = () => {
+    const isCallback = selected()?.dataset.plan === "rueckruf";
+    tel.required = isCallback;
+    telFlag.textContent = isCallback ? "(für den Rückruf)" : "(optional)";
+    submit.textContent = isCallback ? "Rückruf anfordern" : "Bestellung anfragen";
+  };
+
+  for (const link of document.querySelectorAll("[data-plan]:not(input)")) {
+    link.addEventListener("click", () => {
+      const radio = orderForm.querySelector(`input[name="paket"][data-plan="${link.dataset.plan}"]`);
+      if (radio) radio.checked = true;
+      sync();
+    });
   }
+  orderForm.addEventListener("change", sync);
+
+  orderForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!orderForm.checkValidity()) {
+      orderForm.reportValidity();
+      return;
+    }
+    errorBox.hidden = true;
+    submit.disabled = true;
+    submit.setAttribute("aria-busy", "true");
+    const label = submit.textContent;
+    submit.textContent = "Wird gesendet …";
+
+    const data = new FormData(orderForm);
+    const paket = String(data.get("paket") ?? "");
+    const firma = String(data.get("firma") ?? "").trim();
+    data.set("_subject", `AutoDeal Pro – ${paket.split(" – ")[0]} – ${firma}`.slice(0, 150));
+
+    try {
+      const res = await fetch(ORDER_ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" } });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const isCallback = selected()?.dataset.plan === "rueckruf";
+      $("order-success-text").textContent = isCallback
+        ? "Wir rufen Sie spätestens am nächsten Werktag an."
+        : `Wir melden uns spätestens am nächsten Werktag mit Zugang und Rechnung an ${String(data.get("email"))}.`;
+      orderForm.hidden = true;
+      success.hidden = false;
+      success.focus();
+    } catch {
+      errorBox.hidden = false;
+      submit.disabled = false;
+      submit.removeAttribute("aria-busy");
+      submit.textContent = label;
+    }
+  });
+
+  sync();
 }
 
 form.addEventListener("input", render);
 form.addEventListener("change", render);
 form.addEventListener("submit", (e) => e.preventDefault());
-wireOrderLinks();
+wireOrderForm();
 render();
