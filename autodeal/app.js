@@ -115,6 +115,11 @@ function render() {
   $("k-max").textContent = formatEur(r.maxPurchasePrice);
   $("k-max-hint").textContent = `für ${formatEur(input.targetProfit)} Gewinn`;
 
+  shareText =
+    `Ankauf ${formatEur(input.purchasePrice)} · Verkauf ${formatEur(input.expectedSalePrice)} → Nettogewinn ${formatEur(r.profit)} (${v.label}). ` +
+    `Ankaufslimit für ${formatEur(input.targetProfit)} Gewinn: ${formatEur(r.maxPurchasePrice)}. Selbst rechnen, mit § 25a und kostenlos: ${SHARE_URL}`;
+  $("share-result").href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+
   const compareBox = $("compare");
   compareBox.hidden = !c.margin;
   if (c.margin) {
@@ -136,6 +141,23 @@ function render() {
 }
 
 const ORDER_ENDPOINT = "https://formspree.io/f/xaqzwzja";
+const SHARE_URL = "https://beekenwebengineering.com/autodeal/";
+let shareText = "";
+
+/** Ergebnis teilen: am Handy das native Teilen-Menü, sonst WhatsApp (Link wird in render() aktualisiert). */
+function wireShare() {
+  const link = $("share-result");
+  if (!link) return;
+  link.addEventListener("click", async (event) => {
+    if (!navigator.share || !shareText) return;
+    event.preventDefault();
+    try {
+      await navigator.share({ title: "AutoDeal Pro – Kalkulation", text: shareText });
+    } catch {
+      /* Abbruch durch Nutzer – nichts zu tun */
+    }
+  });
+}
 
 /** Bestellformular: Paket-Vorauswahl über die Preis-Buttons, Rückruf braucht Telefon, Versand per Formspree. */
 function wireOrderForm() {
@@ -206,4 +228,5 @@ form.addEventListener("input", render);
 form.addEventListener("change", render);
 form.addEventListener("submit", (e) => e.preventDefault());
 wireOrderForm();
+wireShare();
 render();

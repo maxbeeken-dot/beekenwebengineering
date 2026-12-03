@@ -329,3 +329,4 @@ h1, h2, h3 { overflow-wrap: break-word; }
 .order-alt a { white-space: nowrap; }
 .nc { text-transform: none; }
 .guide-cta p { margin-top: 0.75rem; }
+.result-cta { display: flex; flex-wrap: wrap; gap: 0.6rem; }
