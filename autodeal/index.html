@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>AutoDeal Pro – Margenrechner mit § 25a für Gebrauchtwagenhändler</title>
+  <meta name="description" content="Echter Nettogewinn beim Autoankauf in Sekunden – inkl. Differenzbesteuerung nach § 25a UStG, Aufbereitung und Standzeit. Mit Ampel, Ankaufslimit und Steuervergleich. Kostenlos rechnen.">
+  <link rel="canonical" href="https://beekenwebengineering.com/autodeal/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="AutoDeal Pro – Erst rechnen. Dann kaufen.">
+  <meta property="og:description" content="Margenrechner für Gebrauchtwagenhändler: echter Nettogewinn inkl. § 25a UStG, Ampel und Ankaufslimit.">
+  <meta property="og:url" content="https://beekenwebengineering.com/autodeal/">
+  <meta property="og:image" content="https://beekenwebengineering.com/autodeal/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f6f3ec">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top">
+        <span class="plate" aria-hidden="true"><span class="plate-eu"><span class="plate-stars"></span>D</span><span class="plate-text">AD<span class="plate-seals"><i></i><i></i></span>PRO</span></span>
+        <span class="brand-name">AutoDeal <span>Pro</span></span>
+      </a>
+      <nav aria-label="Hauptnavigation" class="nav">
+        <a href="#rechner">Rechner</a>
+        <a href="#vollversion">Vollversion</a>
+        <a href="#preise">Preise</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#preise">Early-Bird sichern</a>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="kicker"><span class="dot"></span>Für Händler · Car-Flipper · Privatverkäufer</p>
+          <h1 id="hero-title">Erst rechnen.<br>Dann <span class="underline">kaufen.</span></h1>
+          <p class="lead">AutoDeal Pro zeigt Ihnen beim Ankauf in Sekunden den <strong>echten Nettogewinn</strong> – mit Aufbereitung, Standzeit und Differenzbesteuerung nach § 25a UStG. Danach schreibt die KI das Inserat, das den Preis hält.</p>
+          <p class="lead-strong">Ein einziger vermiedener Fehlkauf bezahlt AutoDeal Pro für Jahre.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" href="#rechner">Jetzt kostenlos rechnen ↓</a>
+            <a class="btn btn-secondary btn-lg" href="#preise">Preise ansehen</a>
+          </div>
+          <ul class="chips">
+            <li>§ 25a vs. Regelbesteuerung</li><li>Ampel-Urteil</li><li>Ankaufslimit</li><li>KI-Inserate</li>
+          </ul>
+        </div>
+        <aside class="ticket ticket-hero" aria-label="Beispielrechnung">
+          <span class="ticket-tag">Beispielrechnung</span>
+          <div class="ticket-head">
+            <div>
+              <p class="mono-label">Deal #0417</p>
+              <p class="ticket-title">VW Golf VII 1.4 TSI</p>
+              <p class="mono-small">EZ 2018 · 96.000 km</p>
+            </div>
+            <span class="light light-sm" data-verdict="go" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <dl class="ticket-lines">
+            <div><dt>Ankauf (von Privat)</dt><dd>10.000,00 €</dd></div>
+            <div><dt>Aufbereitung, HU, Reifen</dt><dd>850,00 €</dd></div>
+            <div><dt>Standzeit 30 Tage</dt><dd>150,00 €</dd></div>
+            <div><dt>USt auf Marge (§ 25a)</dt><dd>622,69 €</dd></div>
+            <div><dt>Verkauf</dt><dd>13.900,00 €</dd></div>
+          </dl>
+          <div class="ticket-foot">
+            <div><p class="mono-label">Nettogewinn</p><p class="ticket-profit">2.413,03 €</p></div>
+            <p class="pill pill-go">22,2 % Rendite</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="rechner" aria-labelledby="calc-title">
+      <div class="wrap">
+        <p class="kicker-plain">Live-Rechner · ohne Anmeldung · nichts wird gespeichert</p>
+        <h2 id="calc-title">Rechnen Sie Ihren nächsten Ankauf durch.</h2>
+        <p class="section-intro">Ändern Sie Preise und Kosten – Ampel, Gewinn und Steuervergleich reagieren sofort.</p>
+
+        <div class="calc-grid">
+          <form class="sheet" id="calc-form" novalidate>
+            <fieldset>
+              <legend><span>01</span> Fahrzeug &amp; Ankauf</legend>
+              <div class="fields two">
+                <label class="field"><span class="label">Ankaufspreis</span><span class="input-wrap"><input name="purchasePrice" inputmode="decimal" value="10000" autocomplete="off"><em>€</em></span></label>
+                <label class="field"><span class="label">Angekauft von</span>
+                  <select name="purchaseSource">
+                    <option value="private">Von Privat (ohne USt)</option>
+                    <option value="margin_dealer">Von Händler mit § 25a-Rechnung</option>
+                    <option value="vat_business">Von Unternehmer mit ausgewiesener USt</option>
+                  </select>
+                </label>
+                <label class="field"><span class="label">Geplanter Verkaufspreis</span><span class="input-wrap"><input name="expectedSalePrice" inputmode="decimal" value="13900" autocomplete="off"><em>€</em></span><small>Brutto – was der Käufer zahlt</small></label>
+                <div class="field" role="radiogroup" aria-label="Besteuerung des Verkaufs">
+                  <span class="label">Besteuerung Verkauf</span>
+                  <div class="segmented">
+                    <label><input type="radio" name="taxMode" value="margin" checked><span>§ 25a</span></label>
+                    <label><input type="radio" name="taxMode" value="standard"><span>Regel</span></label>
+                    <label><input type="radio" name="taxMode" value="none"><span>Ohne USt</span></label>
+                  </div>
+                  <small id="tax-hint">Differenzbesteuerung (§ 25a UStG)</small>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend><span>02</span> Aufbereitung &amp; Nebenkosten (brutto)</legend>
+              <div class="fields four">
+                <label class="field"><span class="label">Aufbereitung</span><span class="input-wrap"><input name="cost_aufbereitung" inputmode="decimal" value="300"><em>€</em></span></label>
+                <label class="field"><span class="label">TÜV / HU+AU</span><span class="input-wrap"><input name="cost_tuev" inputmode="decimal" value="150"><em>€</em></span></label>
+                <label class="field"><span class="label">Reifen</span><span class="input-wrap"><input name="cost_reifen" inputmode="decimal" value="400"><em>€</em></span></label>
+                <label class="field"><span class="label">Reparatur / Sonstiges</span><span class="input-wrap"><input name="cost_sonstiges" inputmode="decimal" value="0"><em>€</em></span></label>
+              </div>
+              <label class="check"><input type="checkbox" name="vatIncluded" checked> Rechnungen mit ausgewiesener 19 % USt (Vorsteuer abziehbar)</label>
+              <p class="note">Bei § 25a wird die Vorsteuer auf Werkstattrechnungen abgezogen – die steuerpflichtige Marge mindern Reparaturen aber nicht.</p>
+            </fieldset>
+
+            <fieldset>
+              <legend><span>03</span> Standzeit &amp; Ziel</legend>
+              <div class="fields four">
+                <label class="field"><span class="label">Standzeit</span><span class="input-wrap"><input name="holdingDays" inputmode="numeric" value="30"><em>Tage</em></span></label>
+                <label class="field"><span class="label">Kosten / Tag</span><span class="input-wrap"><input name="dailyHoldingCost" inputmode="decimal" value="5"><em>€</em></span></label>
+                <label class="field"><span class="label">Zins p. a.</span><span class="input-wrap"><input name="financingRatePct" inputmode="decimal" value="0"><em>%</em></span></label>
+                <label class="field"><span class="label">Zielgewinn</span><span class="input-wrap"><input name="targetProfit" inputmode="decimal" value="1500"><em>€</em></span></label>
+              </div>
+            </fieldset>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+          </form>
+
+          <aside class="ticket result" aria-label="Ergebnis der Kalkulation">
+            <div aria-live="polite" id="result">
+              <div class="verdict" id="verdict">
+                <span class="light" id="verdict-light" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div><p class="verdict-label" id="verdict-label">–</p><p class="verdict-reason" id="verdict-reason"></p></div>
+              </div>
+              <p class="mono-label">Nettogewinn</p>
+              <p class="profit" id="profit">–</p>
+              <p class="mono-small" id="roi"></p>
+              <dl class="lines">
+                <div><dt>Verkaufserlös brutto</dt><dd id="l-revenue"></dd></div>
+                <div><dt id="l-vat-label">− Umsatzsteuer</dt><dd id="l-vat"></dd></div>
+                <div class="strong"><dt>= Erlös netto</dt><dd id="l-net"></dd></div>
+                <div><dt>− Ankauf (nach Vorsteuer)</dt><dd id="l-purchase"></dd></div>
+                <div><dt>− Aufbereitung &amp; Nebenkosten</dt><dd id="l-costs"></dd></div>
+                <div><dt>− Standzeit &amp; Finanzierung</dt><dd id="l-holding"></dd></div>
+                <div class="strong"><dt>= Nettogewinn</dt><dd id="l-profit"></dd></div>
+              </dl>
+              <div class="kpis">
+                <div><p class="mono-label">Break-even</p><p class="kpi" id="k-be"></p><small>Mindest-Verkaufspreis</small></div>
+                <div><p class="mono-label">Ankaufslimit</p><p class="kpi" id="k-max"></p><small id="k-max-hint"></small></div>
+              </div>
+              <div class="compare" id="compare">
+                <p class="mono-label">§ 25a vs. Regelbesteuerung</p>
+                <div class="compare-grid"><div><small>§ 25a</small><p id="c-margin"></p></div><div><small>Regelbesteuerung</small><p id="c-standard"></p></div></div>
+                <p class="compare-note" id="c-note"></p>
+              </div>
+              <ul class="warnings" id="warnings"></ul>
+            </div>
+            <div class="result-cta">
+              <a class="btn btn-primary btn-md" href="#preise">Deals speichern &amp; PDF – Vollversion</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" id="vollversion" aria-labelledby="full-title">
+      <div class="wrap">
+        <p class="kicker-plain light-text">Die Vollversion</p>
+        <h2 id="full-title">Günstiger einkaufen. <span class="signal">Teurer verkaufen.</span></h2>
+        <div class="feature-grid">
+          <article>
+            <p class="feature-no" aria-hidden="true">01</p>
+            <h3>Margen- &amp; Deal-Rechner</h3>
+            <ul>
+              <li>Alle Kalkulationen speichern und später wieder öffnen</li>
+              <li>Beliebig viele Kostenpositionen, je mit oder ohne USt</li>
+              <li>PDF für Bank, Partner oder Ablage</li>
+              <li>Übersicht: welche Deals grün, welche rot sind</li>
+            </ul>
+          </article>
+          <article>
+            <p class="feature-no" aria-hidden="true">02</p>
+            <h3>KI-Inserat-Optimierer</h3>
+            <p>Aus Stichpunkten wird ein strukturiertes Inserat für mobile.de, AutoScout24 oder Kleinanzeigen – mit Highlights, ehrlicher Zustandsbeschreibung und Antworten auf die Fragen, die Käufer sonst per Nachricht stellen.</p>
+            <div class="example">
+              <div><small>Ihre Stichpunkte</small><p>golf 7, 96tkm, unfallfrei, scheckheft vw, navi, sitzhzg, kratzer heckklappe</p></div>
+              <div class="example-out"><small>Ihr Inserat</small><p>VW Golf VII 1.4 TSI – unfallfrei, scheckheftgepflegt<br>• Navigationssystem • Sitzheizung<br>Zustand: kleiner Kratzer an der Heckklappe …</p></div>
+            </div>
+            <p class="muted">Drei Tonalitäten. Die KI erfindet keine Ausstattung und keine Zusicherungen, die nicht in Ihren Angaben stehen.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section paper-deep" id="preise" aria-labelledby="price-title">
+      <div class="wrap">
+        <p class="kicker-plain">Preise</p>
+        <h2 id="price-title">Fair. Kündbar. Ohne Kleingedrucktes.</h2>
+        <p class="section-intro">Die ersten Händler bekommen den Early-Bird-Preis und eine persönliche Einrichtung: Wir rechnen Ihre nächsten drei Ankäufe gemeinsam durch.</p>
+        <div class="price-grid">
+          <article class="plan">
+            <h3>Starter</h3>
+            <p class="plan-tag">Für Händler und regelmäßige Aufkäufer</p>
+            <p class="price">19 € <span>pro Monat</span></p>
+            <ul>
+              <li>Unbegrenzt gespeicherte Kalkulationen</li>
+              <li>200 KI-Inserate pro Monat</li>
+              <li>§ 25a vs. Regel im Vergleich</li>
+              <li>PDF-Export</li>
+              <li>Monatlich kündbar</li>
+            </ul>
+            <a class="btn btn-secondary btn-lg full" data-order="Starter (19 € pro Monat)" href="#preise">Starter anfragen</a>
+          </article>
+          <article class="plan plan-featured">
+            <span class="plan-badge">Early-Bird · nur die ersten 100</span>
+            <h3>Lifetime</h3>
+            <p class="plan-tag">Einmal zahlen, dauerhaft nutzen</p>
+            <p class="price">49 € <span>einmalig</span></p>
+            <ul>
+              <li>Alle Starter-Funktionen, dauerhaft</li>
+              <li>40 KI-Inserate pro Monat</li>
+              <li>Alle künftigen Rechner-Updates</li>
+              <li>Persönliche Einrichtung inklusive</li>
+            </ul>
+            <a class="btn btn-signal btn-lg full" data-order="Early-Bird Lifetime (49 € einmalig)" href="#preise">Lifetime sichern</a>
+          </article>
+        </div>
+        <p class="fine">Kauf auf Rechnung für Gewerbetreibende – ein Klick öffnet eine vorausgefüllte E-Mail, Sie erhalten Zugang und Rechnung persönlich per E-Mail. Endpreise, keine Umsatzsteuer gemäß § 19 UStG (Kleinunternehmer).</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div><p class="kicker-plain">FAQ</p><h2 id="faq-title">Fragen aus dem Händleralltag</h2></div>
+        <div class="faq">
+          <details><summary>Ist das eine Steuerberatung?</summary><p>Nein. AutoDeal Pro ist eine Kalkulationshilfe, die die gängigen Regeln der Differenz- und Regelbesteuerung abbildet. Für Buchhaltung und Grenzfälle bleibt Ihr Steuerberater zuständig.</p></details>
+          <details><summary>Wann darf ich die Differenzbesteuerung nach § 25a anwenden?</summary><p>Wenn Sie als Wiederverkäufer ein Fahrzeug ohne ausgewiesene Umsatzsteuer erworben haben – typischerweise von Privat oder von einem Händler, der selbst nach § 25a abgerechnet hat. Bei Ankauf mit ausgewiesener USt sperrt der Rechner § 25a automatisch.</p></details>
+          <details><summary>Warum mindern Reparaturen die § 25a-Marge nicht?</summary><p>Bemessungsgrundlage ist nach § 25a Abs. 3 UStG die Differenz zwischen Verkaufs- und Einkaufspreis. Nachträgliche Kosten gehören nicht dazu – ihre Vorsteuer ziehen Sie aber regulär ab. Genau so rechnet AutoDeal Pro.</p></details>
+          <details><summary>Werden meine Eingaben gespeichert?</summary><p>Im Rechner auf dieser Seite nicht – alles läuft in Ihrem Browser. In der Vollversion speichern wir Ihre Kalkulationen in einer EU-Datenbank; nur Sie haben Zugriff.</p></details>
+          <details><summary>Wie läuft der Kauf ab?</summary><p>Sie klicken auf „anfragen“ bzw. „sichern“, es öffnet sich eine vorausgefüllte E-Mail. Wir melden uns persönlich mit Zugang und Rechnung. Das Starter-Abo ist monatlich kündbar.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <p class="footer-claim">Erst rechnen.<br><span class="signal">Dann kaufen.</span></p>
+      <div>
+        <p>AutoDeal Pro ist ein Produkt von Beeken Web Engineering, Bad Homburg.</p>
+        <p><a href="/legal">Impressum &amp; Datenschutz</a> · <a href="mailto:maxbeeken@beekenwebengineering.com">maxbeeken@beekenwebengineering.com</a> · <a href="tel:+491637025361">+49 163 7025361</a></p>
+        <p class="muted">Kalkulationshilfe ohne Gewähr. Ersetzt keine Steuerberatung.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
