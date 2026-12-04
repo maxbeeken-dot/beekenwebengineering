@@ -117,7 +117,7 @@ function render() {
 
   shareText =
     `Ankauf ${formatEur(input.purchasePrice)} · Verkauf ${formatEur(input.expectedSalePrice)} → Nettogewinn ${formatEur(r.profit)} (${v.label}). ` +
-    `Ankaufslimit für ${formatEur(input.targetProfit)} Gewinn: ${formatEur(r.maxPurchasePrice)}. Selbst rechnen, mit § 25a und kostenlos: ${SHARE_URL}`;
+    `Ankaufslimit für ${formatEur(input.targetProfit)} Gewinn: ${formatEur(r.maxPurchasePrice)}. Rechnung ansehen und selbst anpassen, mit § 25a und kostenlos: ${shareLink()}`;
   $("share-result").href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
   const compareBox = $("compare");
@@ -143,6 +143,55 @@ function render() {
 const ORDER_ENDPOINT = "https://formspree.io/f/xaqzwzja";
 const SHARE_URL = "https://beekenwebengineering.com/autodeal/";
 let shareText = "";
+
+/** Kurze URL-Parameter ↔ Formularfelder. Ein Link wie ?ek=15000&vk=18900#rechner öffnet den Rechner vorausgefüllt. */
+const URL_FIELDS = {
+  ek: "purchasePrice",
+  vk: "expectedSalePrice",
+  aufb: "cost_aufbereitung",
+  tuev: "cost_tuev",
+  reifen: "cost_reifen",
+  sonst: "cost_sonstiges",
+  tage: "holdingDays",
+  kt: "dailyHoldingCost",
+  zins: "financingRatePct",
+  ziel: "targetProfit",
+};
+
+/** Übernimmt gültige Werte aus der Adresszeile ins Formular; Ungültiges wird still ignoriert (Standardwert bleibt). */
+function applyUrlParams() {
+  const q = new URLSearchParams(window.location.search);
+  for (const [key, field] of Object.entries(URL_FIELDS)) {
+    const raw = q.get(key);
+    if (raw === null) continue;
+    const v = parseDecimal(raw);
+    if (Number.isFinite(v) && v >= 0 && v <= 10_000_000) form.elements[field].value = String(v).replace(".", ",");
+  }
+  const source = q.get("quelle");
+  if (source && [...form.elements.purchaseSource.options].some((o) => o.value === source)) form.elements.purchaseSource.value = source;
+  const mode = [...form.querySelectorAll('input[name="taxMode"]')].find((r) => r.value === q.get("st"));
+  if (mode) mode.checked = true;
+  const vat = q.get("ust");
+  if (vat === "0" || vat === "1") form.elements.vatIncluded.checked = vat === "1";
+}
+
+/** Link auf genau diese Rechnung – nur Felder, die vom Standard abweichen, damit er kurz bleibt. */
+function shareLink() {
+  const f = form.elements;
+  const q = new URLSearchParams();
+  for (const [key, field] of Object.entries(URL_FIELDS)) {
+    const raw = f[field].value.trim();
+    const v = raw === "" ? 0 : parseDecimal(raw); // leeres Kostenfeld zählt im Rechner als 0
+    if (Number.isFinite(v) && v !== parseDecimal(f[field].defaultValue)) q.set(key, String(v));
+  }
+  const defaultSource = [...f.purchaseSource.options].find((o) => o.defaultSelected)?.value ?? f.purchaseSource.options[0].value;
+  if (f.purchaseSource.value !== defaultSource) q.set("quelle", f.purchaseSource.value);
+  const mode = form.querySelector('input[name="taxMode"]:checked');
+  if (!mode.defaultChecked) q.set("st", mode.value);
+  if (f.vatIncluded.checked !== f.vatIncluded.defaultChecked) q.set("ust", f.vatIncluded.checked ? "1" : "0");
+  const query = q.toString();
+  return query ? `${SHARE_URL}?${query}#rechner` : SHARE_URL;
+}
 
 /** Ergebnis teilen: am Handy das native Teilen-Menü, sonst WhatsApp (Link wird in render() aktualisiert). */
 function wireShare() {
@@ -227,6 +276,7 @@ function wireOrderForm() {
 form.addEventListener("input", render);
 form.addEventListener("change", render);
 form.addEventListener("submit", (e) => e.preventDefault());
+applyUrlParams();
 wireOrderForm();
 wireShare();
 render();
